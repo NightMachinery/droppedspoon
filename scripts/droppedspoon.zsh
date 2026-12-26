@@ -20,9 +20,12 @@ build() {
     xcodebuild -workspace Hammerspoon.xcworkspace -scheme Release -configuration Release \
         -destination "platform=macOS" -derivedDataPath "$derived" \
         ARCHS="${DROPPEDSPOON_ARCHS:-$(uname -m)}" COMPILER_INDEX_STORE_ENABLE=NO \
+        CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO \
         build >"$log" 2>&1 || { grep -E 'error:|BUILD FAILED' "$log" | tail -20; die "build failed" }
     local built="${derived}/Build/Products/Release/${app}.app"
     codesign --verify --deep --strict "$built"
+    # It would let any process attach to an app that holds Accessibility and Screen Recording
+    ! codesign -d --entitlements - "$built" 2>/dev/null | grep -q get-task-allow || die "the build has get-task-allow"
     ditto -c -k --keepParent "$built" "$zip"
     print -r -- "$zip"
 }
