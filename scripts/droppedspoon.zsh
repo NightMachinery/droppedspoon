@@ -23,11 +23,14 @@ build() {
         -destination "platform=macOS" -derivedDataPath "$derived" \
         ARCHS="${DROPPEDSPOON_ARCHS:-$(uname -m)}" COMPILER_INDEX_STORE_ENABLE=NO \
         CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO \
+        CLANG_COVERAGE_MAPPING=NO CLANG_COVERAGE_MAPPING_LINKER_ARGS=NO CLANG_ENABLE_CODE_COVERAGE=NO \
         build >"$log" 2>&1 || { grep -E 'error:|BUILD FAILED' "$log" | tail -20; die "build failed" }
     local built="${derived}/Build/Products/Release/${app}.app"
     codesign --verify --deep --strict "$built"
     # It would let any process attach to an app that holds Accessibility and Screen Recording
     ! codesign -d --entitlements - "$built" 2>/dev/null | grep -q get-task-allow || die "the build has get-task-allow"
+    # The Release scheme asks for coverage, which is slow and writes default.profraw into ~/.hammerspoon
+    ! otool -l "${built}/Contents/MacOS/${app}" | grep -q __llvm_prf || die "the build is instrumented for coverage"
     ditto -c -k --keepParent "$built" "$zip"
     print -r -- "$zip"
 }
