@@ -18,7 +18,11 @@ Building needs a full Xcode. All pods are in the repository.
 ```sh
 scripts/droppedspoon.zsh build              # -> build/DroppedSpoon.zip
 scripts/droppedspoon.zsh install [ZIP]      # sign with a local certificate, put in /Applications
+scripts/droppedspoon.zsh switch             # quit Hammerspoon, copy its preferences, start this instead
+scripts/droppedspoon.zsh switch-back        # the reverse
 ```
+
+After the first `switch`, grant DroppedSpoon Accessibility and Screen Recording in System Settings. macOS does not carry them over from Hammerspoon.
 
 `install` signs with [macos-local-signing](https://github.com/NightMachinery/macos-local-signing), so that macOS keeps the privacy permissions across rebuilds. Create the certificate once per Mac, at its screen: `macos-local-signing ensure "DroppedSpoon Local Signing"`. Building needs Xcode, installing does not, so one Mac can build for others.
 

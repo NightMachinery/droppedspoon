@@ -48,8 +48,52 @@ install_app() {
     print -r -- "installed ${target}; restart it if it was running"
 }
 
+typeset -A bundle_ids=(Hammerspoon org.hammerspoon.Hammerspoon DroppedSpoon io.github.nightmachinery.DroppedSpoon)
+
+ask() { gtimeout 15 hs -q -t 5 -c "$1" </dev/null 2>/dev/null || true }
+
+# Make the app $2 the one that runs, starts at login and answers `hs`, instead of $1
+switch_app() {
+    local from="$1" to="$2" link i
+    [[ -d "${dest}/${to}.app" ]] || die "${dest}/${to}.app is not installed"
+
+    # Only the first time, so that going back and forth loses nothing
+    if ! defaults read "${bundle_ids[$to]}" MJShowDockIconKey >/dev/null 2>&1; then
+        defaults export "${bundle_ids[$from]}" - | defaults import "${bundle_ids[$to]}" -
+        for i in SUAutomaticallyUpdate SUEnableAutomaticChecks SUHasLaunchedBefore SULastCheckTime SUSendProfileInfo SUUpdateGroupIdentifier; do
+            defaults delete "${bundle_ids[$to]}" "$i" >/dev/null 2>&1 || true
+        done
+    fi
+
+    if pgrep -xq "$from"; then
+        # Both at login would compete for the same hotkeys and message port
+        ask 'hs.autoLaunch(false)' >/dev/null
+        pkill -x "$from" || true
+        for i in {1..50}; do pgrep -xq "$from" || break; sleep 0.1; done
+        ! pgrep -xq "$from" || die "${from} did not quit"
+    fi
+
+    for link in ${(f)"$(whence -ap hs)"}; do
+        [[ -L "$link" && "$(readlink "$link")" == "${dest}/${from}.app/"* ]] || continue
+        ln -sfn "${dest}/${to}.app/Contents/Frameworks/hs/hs" "$link"
+        print -r -- "${link} -> ${to}"
+    done
+    rehash
+
+    open -a "${dest}/${to}.app"
+    for i in {1..20}; do
+        [[ "$(ask 'return hs.processInfo.bundleID')" == *"${bundle_ids[$to]}"* ]] && break
+        sleep 0.5
+    done
+    ask 'hs.autoLaunch(true)' >/dev/null
+    print -r -- "running: $(ask 'return hs.processInfo.bundleID .. ", accessibility: " .. tostring(hs.accessibilityState()) .. ", screen recording: " .. tostring(hs.screenRecordingState()) .. ", at login: " .. tostring(hs.autoLaunch())')"
+    print -r -- "Until ${to} has Accessibility and Screen Recording in System Settings > Privacy & Security, its hotkeys do not work."
+}
+
 case "${1:-}" in
     build) build ;;
     install) shift; install_app "$@" ;;
-    *) die "usage: ${0:t} build | install [ZIP]" ;;
+    switch) switch_app Hammerspoon DroppedSpoon ;;
+    switch-back) switch_app DroppedSpoon Hammerspoon ;;
+    *) die "usage: ${0:t} build | install [ZIP] | switch | switch-back" ;;
 esac
