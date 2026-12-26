@@ -15,8 +15,8 @@
 // Code Signing Entitlements
 CODE_SIGN_ENTITLEMENTS = Hammerspoon/Hammerspoon.entitlements
 
-// Code Signing Identity
-CODE_SIGN_IDENTITY = Developer ID Application
-DEVELOPMENT_TEAM = VQCYSNZB89
+// Code Signing Identity. Ad hoc: scripts/droppedspoon.zsh re-signs the app with a local certificate when it installs it
+CODE_SIGN_IDENTITY = -
+DEVELOPMENT_TEAM =
 
 #include? "../../../Hammerspoon-Downstream.xcconfig"

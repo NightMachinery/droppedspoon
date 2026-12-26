@@ -1,12 +1,28 @@
-# Hammerspoon
-[![CI](https://github.com/Hammerspoon/hammerspoon/workflows/CI/badge.svg)](https://github.com/Hammerspoon/hammerspoon/actions?query=workflow%3ACI)
-[![codecov.io](https://codecov.io/github/Hammerspoon/hammerspoon/coverage.svg?branch=master)](https://codecov.io/github/Hammerspoon/hammerspoon?branch=master)
-[![Downloads current release](https://img.shields.io/github/downloads/Hammerspoon/hammerspoon/latest/total.svg)](https://github.com/Hammerspoon/hammerspoon/releases)
-[![Downloads all releases](https://img.shields.io/github/downloads/Hammerspoon/hammerspoon/total.svg?maxAge=2592000)](https://github.com/Hammerspoon/hammerspoon/releases)
-[![Latest tag](https://img.shields.io/github/tag/Hammerspoon/hammerspoon.svg)](https://github.com/Hammerspoon/hammerspoon/tags)
-[![Latest release](https://img.shields.io/github/release/Hammerspoon/hammerspoon.svg)](https://github.com/Hammerspoon/hammerspoon/releases/latest)
+# DroppedSpoon
 
-Discord: [Click to join](https://discord.gg/vxchqkRbkR)
+A personal fork of [Hammerspoon](https://github.com/Hammerspoon/hammerspoon) v1, which is [no longer maintained](https://github.com/Hammerspoon/hammerspoon/issues/3916). It keeps v1 working for existing Lua configurations until they move to [Hammerspoon 2](https://github.com/Hammerspoon/Hammerspoon2). It is not affiliated with the Hammerspoon project, and there are no binary releases or support.
+
+Differences from upstream:
+
+- `hs.task` no longer freezes the app when a task leaves a child process running, or stalls on output larger than a pipe ([#3926](https://github.com/Hammerspoon/hammerspoon/pull/3926)).
+- `hs.ipc` no longer recurses without bound when something prints while a command is being handled ([#3893](https://github.com/Hammerspoon/hammerspoon/pull/3893)).
+- The app is `DroppedSpoon.app`, with the bundle id `io.github.nightmachinery.DroppedSpoon`, so its preferences and privacy permissions are separate from Hammerspoon's.
+- There is no automatic updater and no crash reporting.
+
+What stays the same: the `hs` Lua API, `~/.hammerspoon/init.lua`, the `hammerspoon://` URL scheme, and the `hs` command line tool with its `Hammerspoon` message port. Do not run it at the same time as Hammerspoon, because both would load the same configuration and compete for the same port and hotkeys.
+
+## Build and install
+
+Building needs a full Xcode. All pods are in the repository.
+
+```sh
+scripts/droppedspoon.zsh build              # -> build/DroppedSpoon.zip
+scripts/droppedspoon.zsh install [ZIP]      # sign with a local certificate, put in /Applications
+```
+
+`install` signs with [macos-local-signing](https://github.com/NightMachinery/macos-local-signing), so that macOS keeps the privacy permissions across rebuilds. Create the certificate once per Mac, at its screen: `macos-local-signing ensure "DroppedSpoon Local Signing"`. Building needs Xcode, installing does not, so one Mac can build for others.
+
+Upstream's README follows.
 
 # IMPORTANT NOTE
 
