@@ -1,4 +1,4 @@
-#!/bin/zsh
+#!/bin/zsh -f
 # Build and install DroppedSpoon. See README.md.
 emulate -L zsh
 setopt ERR_EXIT PIPE_FAIL NO_UNSET
@@ -16,6 +16,8 @@ build() {
     mkdir -p "${repo}/build"
     cd "$repo"
     print -r -- "building; log: ${log}"
+    # The version build phase fails on the dSYM of a previous build. The compiled objects are elsewhere, and stay.
+    rm -rf -- "${derived}/Build/Products" "$zip"
     # The Release scheme is upstream's. Only this Mac's architecture, which is what the dependencies in Lua rocks have too.
     xcodebuild -workspace Hammerspoon.xcworkspace -scheme Release -configuration Release \
         -destination "platform=macOS" -derivedDataPath "$derived" \
