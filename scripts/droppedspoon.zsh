@@ -42,7 +42,7 @@ install_app() {
     macos-local-signing ready "$identity" || die "no signing identity; at this Mac's screen, run: macos-local-signing ensure '${identity}'"
 
     stage="$(mktemp -d "${dest}/.${app}.XXXXXX")"
-    trap 'rm -rf -- "$stage"' EXIT
+    trap "rm -rf -- ${(q)stage}" EXIT  # expanded now: it runs once the function, and its locals, are gone
     ditto -x -k "$from" "$stage"
     macos-local-signing resign "$identity" "${stage}/${app}.app"
 
