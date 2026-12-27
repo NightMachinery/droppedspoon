@@ -66,7 +66,7 @@ function testTitle()
   local win = hs.window.focusedWindow()
   local title = win:title()
   assertIsString(title)
-  assertIsEqual("Hammerspoon Console", win:title())
+  assertIsEqual("DroppedSpoon Console", win:title())
   assertIsString(tostring(win))
   return success()
 end
@@ -186,8 +186,8 @@ end
 
 function testFullscreenOneSetup()
   hs.openConsole()
-  local win = hs.window.get("Hammerspoon Console")
-  assertIsEqual(win:title(), "Hammerspoon Console")
+  local win = hs.window.get("DroppedSpoon Console")
+  assertIsEqual(win:title(), "DroppedSpoon Console")
   assertFalse(win:isFullScreen())
 
   win:setFullScreen(true)
@@ -196,8 +196,8 @@ function testFullscreenOneSetup()
 end
 
 function testFullscreenOneResult()
-  local win = hs.window.get("Hammerspoon Console")
-  assertIsEqual(win:title(), "Hammerspoon Console")
+  local win = hs.window.get("DroppedSpoon Console")
+  assertIsEqual(win:title(), "DroppedSpoon Console")
   assertTrue(win:isFullScreen())
   win:setFullScreen(false)
   assertFalse(win:isFullScreen())
@@ -207,14 +207,14 @@ end
 
 function testFullscreenTwoSetup()
   hs.openConsole()
-  local win = hs.window.get("Hammerspoon Console")
+  local win = hs.window.get("DroppedSpoon Console")
   win:toggleZoom()
 
   return success()
 end
 
 function testFullscreenTwoResult()
-  local win = hs.window.get("Hammerspoon Console")
+  local win = hs.window.get("DroppedSpoon Console")
   assertTrue(win:isFullScreen())
   win:setFullScreen(false)
   assertFalse(win:isFullScreen())

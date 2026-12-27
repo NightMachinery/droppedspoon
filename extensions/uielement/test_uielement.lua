@@ -43,7 +43,7 @@ function testHammerspoonElements()
   assertFalse(consoleElem==prefsElem)
   assertTrue(consoleElem==consoleElem2)
 
-  assertTrue(hs.window.find("Hammerspoon Console"):close())
+  assertTrue(hs.window.find("DroppedSpoon Console"):close())
   assertTrue(hs.window.find("Hammerspoon Preferences"):close())
 
   return success()
