@@ -37,14 +37,14 @@
 - (void)testPreferencesWindow {
     // TODO: Do some XCTAssert()ing based on what the defaults should be. Each checkbox can be inspected with .value (0 or 1).
     XCUIApplication *app = [[XCUIApplication alloc] init];
-    XCUIElement *hammerspoonConsoleWindow = app.windows[@"Hammerspoon Console"];
+    XCUIElement *hammerspoonConsoleWindow = app.windows[@"DroppedSpoon Console"];
     XCUIElement *textField = [hammerspoonConsoleWindow childrenMatchingType:XCUIElementTypeTextField].element;
 
     [hammerspoonConsoleWindow click];
     [textField typeText:@"hs.openPreferences()\r"];
-    [app.staticTexts[@"Hammerspoon Preferences"] click];
+    [app.staticTexts[@"DroppedSpoon Preferences"] click];
 
-//    XCUIElement *launchHammerspoonAtLoginCheckBox = app.checkBoxes[@"Launch Hammerspoon at login"];
+//    XCUIElement *launchHammerspoonAtLoginCheckBox = app.checkBoxes[@"Launch DroppedSpoon at login"];
 //    [launchHammerspoonAtLoginCheckBox click];
 //    [launchHammerspoonAtLoginCheckBox click];
 //    
@@ -68,7 +68,7 @@
 
 - (void)testWindowMove {
     XCUIApplication *app = [[XCUIApplication alloc] init];
-    XCUIElement *hammerspoonConsoleWindow = app.windows[@"Hammerspoon Console"];
+    XCUIElement *hammerspoonConsoleWindow = app.windows[@"DroppedSpoon Console"];
     CGRect frame = hammerspoonConsoleWindow.frame;
     NSLog(@"Initial Console window: %f,%f %fx%f", frame.origin.x, frame.origin.y, frame.size.width, frame.size.height);
     XCUIElement *textField = [hammerspoonConsoleWindow childrenMatchingType:XCUIElementTypeTextField].element;

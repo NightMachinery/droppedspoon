@@ -192,7 +192,7 @@ coroutine.applicationYield = hs.coroutineApplicationYield
 ---  * If the console is not currently open, it will be opened. If it is open and not the focused window, it will be brought forward and focused.
 ---  * If the console is focused, it will be closed.
   function hs.toggleConsole()
-    local console = hs.appfinder.windowFromWindowTitle("Hammerspoon Console")
+    local console = hs.appfinder.windowFromWindowTitle("DroppedSpoon Console")
     if console and (console ~= hs.window.focusedWindow()) then
       console:focus()
     elseif console then

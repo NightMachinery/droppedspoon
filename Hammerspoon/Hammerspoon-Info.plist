@@ -211,19 +211,19 @@
 		<true/>
 	</dict>
 	<key>NSAppleEventsUsageDescription</key>
-	<string>Hammerspoon needs to send events to automate applications.</string>
+	<string>DroppedSpoon needs to send events to automate applications.</string>
 	<key>NSAppleScriptEnabled</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>Some Hammerspoon extensions require access to the camera.</string>
+	<string>Some DroppedSpoon extensions require access to the camera.</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>Released under MIT license.</string>
 	<key>NSLocationAlwaysUsageDescription</key>
-	<string>Some Hammerspoon extensions (such as hs.location) require access to your location.</string>
+	<string>Some DroppedSpoon extensions (such as hs.location) require access to your location.</string>
 	<key>NSMainNibFile</key>
 	<string>MainMenu</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Some Hammerspoon extensions (such as hs.noises) require access to the microphone.</string>
+	<string>Some DroppedSpoon extensions (such as hs.noises) require access to the microphone.</string>
 	<key>NSPrincipalClass</key>
 	<string>SentryCrashExceptionApplication</string>
 	<key>NSServices</key>
@@ -232,7 +232,7 @@
 			<key>NSMenuItem</key>
 			<dict>
 				<key>default</key>
-				<string>Send to Hammerspoon</string>
+				<string>Send to DroppedSpoon</string>
 			</dict>
 			<key>NSMessage</key>
 			<string>processDockIconDraggedText</string>
@@ -247,7 +247,7 @@
 			<key>NSMenuItem</key>
 			<dict>
 				<key>default</key>
-				<string>Send to Hammerspoon</string>
+				<string>Send to DroppedSpoon</string>
 			</dict>
 			<key>NSMessage</key>
 			<string>processDockIconDraggedFile</string>
