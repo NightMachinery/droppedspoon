@@ -26,6 +26,8 @@ After the first `switch`, grant DroppedSpoon Accessibility and Screen Recording 
 
 `install` signs with [macos-local-signing](https://github.com/NightMachinery/macos-local-signing), so that macOS keeps the privacy permissions across rebuilds. Create the certificate once per Mac, at its screen: `macos-local-signing ensure "DroppedSpoon Local Signing"`. Building needs Xcode, installing does not, so one Mac can build for others.
 
+A Mac without that certificate can also run a copy of the installed app from another Mac (`ditto` keeps the signature). Then skip `install`, and update it by copying again: macOS ties the permissions to the certificate, so signing with a different one means granting them again.
+
 Upstream's README follows.
 
 # IMPORTANT NOTE
