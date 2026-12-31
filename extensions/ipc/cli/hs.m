@@ -557,7 +557,17 @@ int main()
 
 
         NSArray *ra = [NSRunningApplication runningApplicationsWithBundleIdentifier:(__bridge NSString *)hammerspoonBundle] ;
-        if (ra.count == 0) {
+        BOOL running = ra.count > 0 ;
+        if (!running) {
+            // Outside the desktop login session (tmux after a WindowServer crash, for example) macOS lists no
+            // applications at all, but the message port can still be reached, and that is all this tool needs.
+            CFMessagePortRef test = CFMessagePortCreateRemote(NULL, (__bridge CFStringRef)portName) ;
+            if (test) {
+                running = YES ;
+                CFRelease(test) ;
+            }
+        }
+        if (!running) {
             if (exitIfNoHS) exit(EX_TEMPFAIL) ;
             BOOL launchHS = autoLaunch ;
             if (!autoLaunch) {
